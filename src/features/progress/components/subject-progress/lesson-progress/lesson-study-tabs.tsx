@@ -65,13 +65,13 @@ export const LessonStudyTabs = ({
         <Link
           href={routes.subjectReadings(subject.slug)}
           prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 text-xs transition-colors hover:border-zinc-700 hover:bg-zinc-900/80"
+          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
         >
           <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <FileText className="h-4 w-4 text-zinc-400" />
+            <FileText className="h-4 w-4 text-ubl-blue" />
             <span>Leituras técnicas</span>
           </span>
-          <span className="font-mono text-zinc-500">
+          <span className="font-mono text-zinc-400">
             {bundle.documents.length}
           </span>
         </Link>
@@ -79,25 +79,25 @@ export const LessonStudyTabs = ({
         <Link
           href={routes.subjectLabs(subject.slug)}
           prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 text-xs transition-colors hover:border-zinc-700 hover:bg-zinc-900/80"
+          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
         >
           <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <FlaskConical className="h-4 w-4 text-zinc-400" />
+            <FlaskConical className="h-4 w-4 text-ubl-green" />
             <span>Laboratórios práticos</span>
           </span>
-          <span className="font-mono text-zinc-500">{bundle.labs.length}</span>
+          <span className="font-mono text-zinc-400">{bundle.labs.length}</span>
         </Link>
 
         <Link
           href={routes.subjectQuestions(subject.slug)}
           prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 text-xs transition-colors hover:border-zinc-700 hover:bg-zinc-900/80"
+          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
         >
           <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <HelpCircle className="h-4 w-4 text-zinc-400" />
+            <HelpCircle className="h-4 w-4 text-ubl-purple" />
             <span>Questões de fixação</span>
           </span>
-          <span className="font-mono text-zinc-500">
+          <span className="font-mono text-zinc-400">
             {bundle.questions.length}
           </span>
         </Link>
@@ -105,13 +105,13 @@ export const LessonStudyTabs = ({
         <Link
           href={routes.subjectBooks(subject.slug)}
           prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 text-xs transition-colors hover:border-zinc-700 hover:bg-zinc-900/80"
+          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
         >
           <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <BookOpen className="h-4 w-4 text-zinc-400" />
+            <BookOpen className="h-4 w-4 text-ubl-green" />
             <span>Bibliografia recomendada</span>
           </span>
-          <span className="font-mono text-zinc-500">
+          <span className="font-mono text-zinc-400">
             {bundle.curatedBooks.length}
           </span>
         </Link>
@@ -119,13 +119,13 @@ export const LessonStudyTabs = ({
         <Link
           href={routes.subjectCommunity(subject.slug)}
           prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 text-xs transition-colors hover:border-zinc-700 hover:bg-zinc-900/80"
+          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
         >
           <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <MessagesSquare className="h-4 w-4 text-zinc-400" />
+            <MessagesSquare className="h-4 w-4 text-ubl-blue" />
             <span>Fórum da disciplina</span>
           </span>
-          <span className="font-mono text-zinc-500">
+          <span className="font-mono text-zinc-400">
             {bundle.discussions.length}
           </span>
         </Link>
@@ -155,7 +155,7 @@ export const LessonStudyTabs = ({
       <div
         role="tablist"
         aria-label="Seções da aula"
-        className="mb-4 flex items-center gap-1 overflow-x-auto border-b border-zinc-800/80 pb-2"
+        className="mb-4 flex items-center gap-1 overflow-x-auto border-b border-border-subtle pb-2"
       >
         <button
           type="button"
@@ -165,13 +165,13 @@ export const LessonStudyTabs = ({
           className={cn(
             "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors lg:hidden",
             mobileTab === "playlist"
-              ? "bg-zinc-800 text-white"
-              : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200",
+              ? "bg-surface-elevated text-white"
+              : "text-zinc-400 hover:bg-surface-secondary hover:text-zinc-200",
           )}
         >
           <ListVideo className="h-3.5 w-3.5" />
           <span>Aulas</span>
-          <span className="rounded bg-zinc-700/70 px-1.5 py-0.5 font-mono text-[10px]">
+          <span className="rounded bg-surface-tertiary px-1.5 py-0.5 font-mono text-[10px]">
             {lessons.length}
           </span>
         </button>
@@ -194,9 +194,9 @@ export const LessonStudyTabs = ({
               className={cn(
                 "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                 isSelectedMobile
-                  ? "bg-zinc-800 text-white lg:bg-transparent lg:text-zinc-400"
-                  : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200",
-                isSelectedDesktop && "lg:bg-zinc-800 lg:text-white",
+                  ? "bg-surface-elevated text-white lg:bg-transparent lg:text-zinc-400"
+                  : "text-zinc-400 hover:bg-surface-secondary hover:text-zinc-200",
+                isSelectedDesktop && "lg:bg-surface-elevated lg:text-white",
               )}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -214,7 +214,7 @@ export const LessonStudyTabs = ({
             completedLessonIds={completedLessonIds}
             isLoading={isLoading}
             onToggleLessonProgress={onToggleLessonProgress}
-            className="max-h-[32rem] overflow-hidden rounded-xl border border-zinc-800"
+            className="max-h-[32rem] overflow-hidden rounded-xl border border-border-subtle"
           />
         ) : (
           renderContent(mobileTab)

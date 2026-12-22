@@ -7,6 +7,7 @@ import useUserSubjectLessonProgress from "@/features/progress/hooks/use-user-sub
 import { computeCourseProgress } from "@/features/progress/lib/course-progress-summary";
 import { Button } from "@/shared/components/ui/button";
 import { Progress } from "@/shared/components/ui/progress";
+import { Separator } from "@/shared/components/ui/separator";
 import { authClient } from "@/shared/lib/auth-client";
 import { routes } from "@/shared/lib/routes";
 import { formatDuration } from "@/shared/lib/time";
@@ -23,6 +24,7 @@ import {
   GitBranch,
   Info,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -85,9 +87,9 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-5 py-9 sm:px-8 sm:py-11 lg:px-10">
-      <header className="flex flex-col gap-4 border-b border-zinc-800/80 pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <header className="flex flex-col gap-4 border-b border-border-subtle pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-zinc-400">
+          <p className="text-xs font-medium text-ubl-green">
             Universidade Brasileira Livre · Formações Abertas
           </p>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
@@ -101,12 +103,12 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
         </div>
 
         {!isSessionPending && !isAuthenticated && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/50 px-4 py-2.5 text-xs text-zinc-300">
-            <Info className="h-4 w-4 shrink-0 text-zinc-400" />
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border-subtle bg-surface-secondary px-4 py-2.5 text-xs text-zinc-300">
+            <Info className="h-4 w-4 shrink-0 text-ubl-blue" />
             <span>Progresso salvo localmente neste navegador.</span>
             <Link
               href={routes.login()}
-              className="font-semibold text-zinc-100 underline-offset-4 hover:underline"
+              className="font-semibold text-ubl-green transition-colors hover:underline"
             >
               Entrar para sincronizar
             </Link>
@@ -144,10 +146,10 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
                   key={subject.id}
                   href={routes.subject(subject.slug)}
                   prefetch={false}
-                  className="group flex flex-col justify-between gap-4 rounded-xl border border-zinc-800/90 bg-zinc-900/45 p-4 transition-colors hover:border-zinc-700 hover:bg-zinc-900/80"
+                  className="group flex flex-col justify-between gap-4 rounded-xl border border-border-subtle bg-surface-secondary p-4 transition-colors hover:border-border-strong hover:bg-surface-elevated"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 text-xs text-zinc-500">
+                    <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
                       <span className="truncate">{trackHeader}</span>
                       {subject.tracks.length === 1 && primaryTrack && (
                         <span className="shrink-0 font-mono">
@@ -165,13 +167,13 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
                       <span className="tabular-nums text-zinc-400">
                         {`${progress.completed}/${progress.total} aulas`}
                       </span>
-                      <span className="font-mono font-medium text-zinc-200">
+                      <span className="font-mono font-medium text-ubl-green">
                         {`${progress.percentage}%`}
                       </span>
                     </div>
                     <Progress
                       value={progress.percentage}
-                      className="h-1 bg-zinc-800"
+                      className="h-1 bg-surface-tertiary"
                     />
                   </div>
                 </Link>
@@ -202,33 +204,49 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
             return (
               <article
                 key={course.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/40 transition-colors hover:border-zinc-700"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-surface-secondary transition-colors hover:border-border-strong"
               >
                 <div>
-                  <div className={cn("h-1 w-full", theme.accentBar)} />
+                  <div className="relative h-36 overflow-hidden">
+                    <Image
+                      src={theme.image}
+                      alt={`Capa de ${course.name}`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover opacity-55"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-surface-secondary via-surface-secondary/55 to-surface-primary/25" />
 
-                  <div className="space-y-5 p-6">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950">
-                          <Icon className={cn("h-5 w-5", theme.accentText)} />
-                        </div>
-                        <div>
-                          <span className="font-mono text-[11px] text-zinc-500">
-                            {`FORMAÇÃO · ${theme.codePrefix}`}
-                          </span>
-                          <h3 className="text-lg font-bold tracking-tight text-zinc-50">
-                            {course.name}
-                          </h3>
-                        </div>
-                      </div>
+                    <div className="relative z-10 flex h-full flex-col justify-between p-5">
+                      <span
+                        className={cn(
+                          "inline-flex w-fit items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-xs",
+                          theme.accentPill,
+                        )}
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                        <span>{`FORMAÇÃO · ${theme.codePrefix}`}</span>
+                      </span>
+
+                      <h3 className="text-xl font-bold tracking-tight text-white">
+                        {course.name}
+                      </h3>
                     </div>
+                  </div>
 
-                    <p className="text-sm leading-relaxed text-zinc-400">
+                  <Separator
+                    className={cn(
+                      "data-[orientation=horizontal]:h-0.5",
+                      theme.accentBar,
+                    )}
+                  />
+
+                  <div className="space-y-4 p-6">
+                    <p className="text-sm leading-relaxed text-zinc-300">
                       {course.description || theme.tagline}
                     </p>
 
-                    <dl className="grid grid-cols-2 gap-2.5 rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3.5 text-xs">
+                    <dl className="grid grid-cols-2 gap-2.5 rounded-xl border border-border-subtle bg-surface-tertiary p-3.5 text-xs">
                       <div>
                         <dt className="text-zinc-500">Estrutura</dt>
                         <dd className="mt-0.5 font-mono font-medium text-zinc-200">
@@ -256,8 +274,8 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
                     </dl>
 
                     {summary.totalDurationSeconds > 0 && (
-                      <div className="flex items-center gap-1.5 text-xs text-zinc-500">
-                        <Clock3 className="h-3.5 w-3.5" />
+                      <div className="flex items-center gap-1.5 text-xs text-zinc-400">
+                        <Clock3 className="h-3.5 w-3.5 text-zinc-500" />
                         <span>
                           {`Carga horária estimada: ${formatDuration(summary.totalDurationSeconds)}`}
                         </span>
@@ -266,7 +284,7 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
                   </div>
                 </div>
 
-                <div className="space-y-4 border-t border-zinc-800/80 p-6 pt-4">
+                <div className="space-y-4 border-t border-border-subtle p-6 pt-4">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-zinc-400">
@@ -280,7 +298,7 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
                     </div>
                     <Progress
                       value={metrics.percentage}
-                      className="h-1 bg-zinc-800"
+                      className="h-1 bg-surface-tertiary"
                     />
                   </div>
 
@@ -299,7 +317,7 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
                         prefetch={false}
                         className="inline-flex items-center gap-1 transition-colors hover:text-zinc-100"
                       >
-                        <FlaskConical className="h-3.5 w-3.5 text-zinc-500" />
+                        <FlaskConical className="h-3.5 w-3.5 text-ubl-blue" />
                         <span>Prática</span>
                       </Link>
                     </div>
@@ -307,7 +325,7 @@ export const StudyHub = ({ courses }: StudyHubProps) => {
                     <Button
                       asChild
                       size="sm"
-                      className={cn("h-8 font-medium", theme.buttonPrimary)}
+                      className={cn("h-8 font-semibold", theme.buttonPrimary)}
                     >
                       <Link
                         href={routes.myCourse(course.slug)}

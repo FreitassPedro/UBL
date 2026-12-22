@@ -94,18 +94,18 @@ export const LessonStudyView = ({
 
         <div className="mx-auto w-full max-w-5xl space-y-5 px-4 py-4 sm:px-6 sm:py-5">
           {bundle.documents.length > 0 && (
-            <div className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900/70 p-1">
+            <div className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-surface-secondary p-1">
               <button
                 type="button"
                 onClick={() => setStageMode("video")}
                 className={cn(
                   "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors",
                   stageMode === "video"
-                    ? "bg-zinc-800 text-zinc-50"
+                    ? "bg-surface-elevated text-zinc-50"
                     : "text-zinc-400 hover:text-zinc-200",
                 )}
               >
-                <PlayCircle className="h-3.5 w-3.5" />
+                <PlayCircle className="h-3.5 w-3.5 text-ubl-green" />
                 <span>Videoaula</span>
               </button>
               <button
@@ -114,11 +114,11 @@ export const LessonStudyView = ({
                 className={cn(
                   "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors",
                   stageMode === "reading"
-                    ? "bg-zinc-800 text-zinc-50"
+                    ? "bg-surface-elevated text-zinc-50"
                     : "text-zinc-400 hover:text-zinc-200",
                 )}
               >
-                <FileText className="h-3.5 w-3.5" />
+                <FileText className="h-3.5 w-3.5 text-ubl-blue" />
                 <span>Texto de apoio</span>
               </button>
             </div>

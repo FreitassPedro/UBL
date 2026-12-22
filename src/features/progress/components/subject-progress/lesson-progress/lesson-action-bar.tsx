@@ -38,7 +38,7 @@ export const LessonActionBar = ({
   const isBookmarked = bookmarkedLessonIds.includes(currentLesson.id);
 
   return (
-    <div className="space-y-4 border-b border-zinc-800/80 pb-5">
+    <div className="space-y-4 border-b border-border-subtle pb-5">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="font-mono text-xs text-zinc-500">
@@ -57,8 +57,8 @@ export const LessonActionBar = ({
           className={cn(
             "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors",
             isBookmarked
-              ? "border-zinc-600 bg-zinc-800 text-zinc-100"
-              : "border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100",
+              ? "border-ubl-green/50 bg-ubl-green/15 text-ubl-green"
+              : "border-border-subtle bg-surface-secondary text-zinc-400 hover:bg-surface-elevated hover:text-zinc-100",
           )}
         >
           <Bookmark
@@ -76,10 +76,10 @@ export const LessonActionBar = ({
           size="sm"
           onClick={onToggleCompleted}
           className={cn(
-            "cursor-pointer gap-1.5 font-medium",
+            "cursor-pointer gap-1.5 font-semibold",
             isCompleted
-              ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"
-              : "bg-zinc-100 text-zinc-950 hover:bg-white",
+              ? "border border-ubl-green/45 bg-ubl-green/15 text-ubl-green hover:bg-ubl-green/25"
+              : "bg-ubl-green text-zinc-950 hover:bg-ubl-green/90",
           )}
         >
           {isCompleted ? (
@@ -101,7 +101,7 @@ export const LessonActionBar = ({
               asChild
               variant="outline"
               size="sm"
-              className="border-zinc-800 bg-zinc-900/80 text-zinc-200 hover:bg-zinc-800 hover:text-white"
+              className="border-border-subtle bg-surface-secondary text-zinc-200 hover:bg-surface-elevated hover:text-white"
             >
               <Link href={getLessonHref(previousLesson)}>
                 <ChevronLeft className="h-4 w-4" />
@@ -114,7 +114,7 @@ export const LessonActionBar = ({
               variant="outline"
               size="sm"
               disabled
-              className="border-zinc-800 bg-zinc-900/40 text-zinc-600"
+              className="border-border-subtle bg-surface-tertiary text-zinc-600"
             >
               <ChevronLeft className="h-4 w-4" />
               <span>Aula anterior</span>
@@ -126,7 +126,7 @@ export const LessonActionBar = ({
               asChild
               variant="outline"
               size="sm"
-              className="border-zinc-800 bg-zinc-900/80 text-zinc-200 hover:bg-zinc-800 hover:text-white"
+              className="border-border-subtle bg-surface-secondary text-zinc-200 hover:bg-surface-elevated hover:text-white"
             >
               <Link href={getLessonHref(nextLesson)}>
                 <span>Próxima aula</span>
@@ -139,7 +139,7 @@ export const LessonActionBar = ({
               variant="outline"
               size="sm"
               disabled
-              className="border-zinc-800 bg-zinc-900/40 text-zinc-600"
+              className="border-border-subtle bg-surface-tertiary text-zinc-600"
             >
               <span>Próxima aula</span>
               <ChevronRight className="h-4 w-4" />
