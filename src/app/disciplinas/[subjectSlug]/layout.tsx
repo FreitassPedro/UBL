@@ -33,7 +33,7 @@ async function SubjectLayoutContent({
         subject={detail.subject}
         lessons={detail.lessons}
       />
-      <div className="mx-auto w-full max-w-5xl px-5 py-7 sm:px-8 sm:py-9">
+      <div className="mx-auto w-full max-w-7xl px-5 py-7 sm:px-8 sm:py-9">
         {children}
       </div>
     </div>

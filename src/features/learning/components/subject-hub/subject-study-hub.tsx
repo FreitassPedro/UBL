@@ -102,8 +102,8 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                 className={cn(
                   "cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
                   filter === btn.id
-                    ? "border-zinc-700 bg-zinc-800 text-zinc-50"
-                    : "border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:text-zinc-200",
+                    ? "border-ubl-green/60 bg-ubl-green/15 text-zinc-50"
+                    : "border-border-subtle bg-surface-tertiary text-zinc-400 hover:text-zinc-200",
                 )}
               >
                 {btn.label}
@@ -119,18 +119,18 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filtrar aulas..."
-                className="h-8 border-zinc-800 bg-zinc-900/60 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500"
+                className="h-8 border-border-subtle bg-surface-secondary pl-8 text-xs text-zinc-100 placeholder:text-zinc-500"
               />
             </div>
           )}
         </div>
 
         {filteredLessons.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 p-8 text-center text-sm text-zinc-400">
+          <div className="rounded-xl border border-dashed border-border-subtle bg-surface-secondary p-8 text-center text-sm text-zinc-400">
             Nenhuma aula corresponde ao filtro selecionado.
           </div>
         ) : (
-          <div className="divide-y divide-zinc-800/80 overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/40">
+          <div className="divide-y divide-border-subtle overflow-hidden rounded-xl border border-border-subtle bg-surface-secondary">
             {filteredLessons.map((lesson) => {
               const isCompleted = completedSet.has(lesson.id);
               const isBookmarked = bookmarkedSet.has(lesson.id);
@@ -143,7 +143,7 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
               return (
                 <div
                   key={lesson.id}
-                  className="group flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-zinc-900/80 sm:px-5"
+                  className="group flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-surface-elevated sm:px-5"
                 >
                   <Link
                     href={routes.lesson(lesson.id)}
@@ -154,8 +154,8 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                       className={cn(
                         "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-medium transition-colors",
                         isCompleted
-                          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                          : "border-zinc-800 bg-zinc-950 text-zinc-400 group-hover:border-zinc-700 group-hover:text-zinc-200",
+                          ? "border-ubl-green/45 bg-ubl-green/15 text-ubl-green"
+                          : "border-border-subtle bg-surface-tertiary text-zinc-400 group-hover:border-border-strong group-hover:text-zinc-200",
                       )}
                     >
                       {isCompleted ? (
@@ -169,7 +169,7 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                       <h3 className="truncate text-sm font-medium text-zinc-100 group-hover:text-white">
                         {lesson.name}
                       </h3>
-                      <p className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-500">
+                      <p className="flex flex-wrap items-center gap-x-2 text-xs text-zinc-400">
                         {lesson.durationSeconds ? (
                           <span className="tabular-nums">
                             {formatDuration(lesson.durationSeconds)}
@@ -197,8 +197,8 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                     className={cn(
                       "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors",
                       isBookmarked
-                        ? "text-zinc-100"
-                        : "text-zinc-600 hover:bg-zinc-800 hover:text-zinc-300",
+                        ? "text-ubl-green"
+                        : "text-zinc-500 hover:bg-surface-tertiary hover:text-zinc-200",
                     )}
                   >
                     <Bookmark
@@ -213,7 +213,7 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
       </section>
 
       <aside className="space-y-4">
-        <div className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 space-y-3">
+        <div className="space-y-3 rounded-xl border border-border-subtle bg-surface-secondary p-4">
           <h2 className="text-xs font-semibold text-zinc-200">
             Materiais complementares
           </h2>
@@ -224,13 +224,13 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
             <Link
               href={routes.subjectReadings(subject.slug)}
               prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
             >
               <span className="inline-flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 text-zinc-400" />
+                <FileText className="h-3.5 w-3.5 text-ubl-blue" />
                 <span>Leituras técnicas</span>
               </span>
-              <span className="font-mono text-zinc-500">
+              <span className="font-mono text-zinc-400">
                 {bundle.documents.length}
               </span>
             </Link>
@@ -238,13 +238,13 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
             <Link
               href={routes.subjectLabs(subject.slug)}
               prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
             >
               <span className="inline-flex items-center gap-2">
-                <FlaskConical className="h-3.5 w-3.5 text-zinc-400" />
+                <FlaskConical className="h-3.5 w-3.5 text-ubl-green" />
                 <span>Laboratórios práticos</span>
               </span>
-              <span className="font-mono text-zinc-500">
+              <span className="font-mono text-zinc-400">
                 {bundle.labs.length}
               </span>
             </Link>
@@ -252,13 +252,13 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
             <Link
               href={routes.subjectQuestions(subject.slug)}
               prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
             >
               <span className="inline-flex items-center gap-2">
-                <HelpCircle className="h-3.5 w-3.5 text-zinc-400" />
+                <HelpCircle className="h-3.5 w-3.5 text-ubl-purple" />
                 <span>Questões de fixação</span>
               </span>
-              <span className="font-mono text-zinc-500">
+              <span className="font-mono text-zinc-400">
                 {bundle.questions.length}
               </span>
             </Link>
@@ -266,20 +266,20 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
             <Link
               href={routes.subjectBooks(subject.slug)}
               prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
             >
               <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
+                <BookOpen className="h-3.5 w-3.5 text-ubl-green" />
                 <span>Bibliografia comentada</span>
               </span>
-              <span className="font-mono text-zinc-500">
+              <span className="font-mono text-zinc-400">
                 {bundle.curatedBooks.length}
               </span>
             </Link>
           </div>
         </div>
 
-        <div className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4 space-y-2.5">
+        <div className="space-y-2.5 rounded-xl border border-border-subtle bg-surface-secondary p-4">
           <h2 className="text-xs font-semibold text-zinc-200">
             Pré-requisitos recomendados
           </h2>
@@ -294,7 +294,7 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                   key={prereq.id}
                   href={routes.subject(prereq.slug)}
                   prefetch={false}
-                  className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+                  className="rounded-md border border-border-subtle bg-surface-tertiary px-2.5 py-1 text-xs text-zinc-300 transition-colors hover:border-border-strong hover:text-white"
                 >
                   {prereq.name}
                 </Link>

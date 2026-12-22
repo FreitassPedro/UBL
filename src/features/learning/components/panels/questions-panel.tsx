@@ -78,7 +78,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 rounded-xl border border-zinc-800/90 bg-zinc-900/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface-secondary px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
           <span className="font-semibold text-zinc-100">
             {`${stats.correct} acertos em ${stats.answered} respondidas`}
@@ -101,8 +101,8 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
               className={cn(
                 "cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
                 selectedDifficulty === diff
-                  ? "border-zinc-700 bg-zinc-800 text-zinc-50"
-                  : "border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:text-zinc-200",
+                  ? "border-ubl-blue/60 bg-ubl-blue/20 text-zinc-50"
+                  : "border-border-subtle bg-surface-tertiary text-zinc-400 hover:text-zinc-200",
               )}
             >
               {diff}
@@ -117,7 +117,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
               onClick={() =>
                 resetQuestionAnswers(entries.map((e) => e.question.id))
               }
-              className="ml-1 cursor-pointer border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800"
+              className="ml-1 cursor-pointer border-border-strong bg-surface-tertiary text-zinc-300 hover:bg-surface-elevated"
             >
               <RotateCcw className="h-3 w-3" />
               <span>Limpar respostas</span>
@@ -127,16 +127,16 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
       </div>
 
       {!currentEntry ? (
-        <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 p-10 text-center">
+        <div className="rounded-xl border border-dashed border-border-subtle bg-surface-secondary p-10 text-center">
           <HelpCircle className="mx-auto mb-2.5 h-5 w-5 text-zinc-500" />
           <p className="text-sm font-medium text-zinc-200">
             Nenhuma questão encontrada neste nível
           </p>
         </div>
       ) : (
-        <article className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-6 sm:p-7">
+        <article className="rounded-xl border border-border-subtle bg-surface-secondary p-6 sm:p-7">
           {filtered.length > 1 && (
-            <div className="mb-5 flex flex-wrap items-center gap-1.5 border-b border-zinc-800/80 pb-4">
+            <div className="mb-5 flex flex-wrap items-center gap-1.5 border-b border-border-subtle pb-4">
               {filtered.map((item, idx) => {
                 const ans = questionAnswers[item.question.id];
                 const ok = ans === item.question.correctOptionId;
@@ -150,12 +150,12 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                     className={cn(
                       "inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-md border px-2 font-mono text-xs transition-colors",
                       isCurrent
-                        ? "border-zinc-500 bg-zinc-100 font-semibold text-zinc-950"
+                        ? "border-ubl-blue bg-ubl-blue font-semibold text-white"
                         : ans
                           ? ok
-                            ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                            ? "border-ubl-green/45 bg-ubl-green/15 text-ubl-green"
                             : "border-amber-500/40 bg-amber-500/10 text-amber-300"
-                          : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200",
+                          : "border-border-subtle bg-surface-tertiary text-zinc-400 hover:border-border-strong hover:text-zinc-200",
                     )}
                   >
                     {idx + 1}
@@ -179,7 +179,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                       {`Questão ${safeIndex + 1} de ${filtered.length}`}
                     </span>
                     <span>·</span>
-                    <span className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-zinc-300">
+                    <span className="rounded-md border border-border-subtle bg-surface-tertiary px-2 py-0.5 text-zinc-300">
                       {question.difficulty}
                     </span>
                     {subjectName && subjectSlug && (
@@ -197,7 +197,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                     <span
                       className={cn(
                         "inline-flex items-center gap-1.5 font-medium",
-                        isCorrect ? "text-emerald-400" : "text-amber-400",
+                        isCorrect ? "text-ubl-green" : "text-amber-400",
                       )}
                     >
                       {isCorrect ? (
@@ -220,7 +220,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                 </h3>
 
                 {question.codeContext && (
-                  <pre className="mt-4 overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs text-zinc-200">
+                  <pre className="mt-4 overflow-x-auto rounded-lg border border-border-subtle bg-surface-tertiary p-3.5 font-mono text-xs text-zinc-200">
                     <code>{question.codeContext}</code>
                   </pre>
                 )}
@@ -232,17 +232,17 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                       option.id === question.correctOptionId;
 
                     let optionStyle =
-                      "border-zinc-800 bg-zinc-950/75 text-zinc-200 hover:border-zinc-700 hover:bg-zinc-900";
+                      "border-border-subtle bg-surface-tertiary text-zinc-200 hover:border-border-strong hover:bg-surface-elevated";
                     if (isAnswered) {
                       if (isRightOption) {
                         optionStyle =
-                          "border-emerald-500/50 bg-emerald-500/10 text-emerald-100";
+                          "border-ubl-green/55 bg-ubl-green/12 text-emerald-100";
                       } else if (isPicked) {
                         optionStyle =
                           "border-amber-500/50 bg-amber-500/10 text-amber-100";
                       } else {
                         optionStyle =
-                          "border-zinc-800/60 bg-zinc-950/40 text-zinc-500";
+                          "border-border-subtle bg-surface-tertiary/50 text-zinc-500";
                       }
                     }
 
@@ -268,7 +268,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                 </div>
 
                 {isAnswered && (
-                  <div className="mt-5 max-w-3xl rounded-lg border border-zinc-800 bg-zinc-950/80 p-4 text-sm leading-relaxed text-zinc-300">
+                  <div className="mt-5 max-w-3xl rounded-lg border border-border-subtle bg-surface-tertiary p-4 text-sm leading-relaxed text-zinc-300">
                     <span className="font-semibold text-zinc-100">
                       Resolução comentada:{" "}
                     </span>
@@ -277,7 +277,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                 )}
 
                 {filtered.length > 1 && (
-                  <div className="mt-6 flex items-center justify-between border-t border-zinc-800/80 pt-4">
+                  <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
                     <Button
                       type="button"
                       size="sm"
@@ -286,7 +286,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                       onClick={() =>
                         setActiveIndex((idx) => Math.max(0, idx - 1))
                       }
-                      className="cursor-pointer border-zinc-800 bg-zinc-950 text-zinc-200 hover:bg-zinc-900"
+                      className="cursor-pointer border-border-subtle bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated"
                     >
                       <ChevronLeft className="h-4 w-4" />
                       <span>Anterior</span>
@@ -302,7 +302,7 @@ export const QuestionsPanel = ({ entries }: QuestionsPanelProps) => {
                           Math.min(filtered.length - 1, idx + 1),
                         )
                       }
-                      className="cursor-pointer border-zinc-800 bg-zinc-950 text-zinc-200 hover:bg-zinc-900"
+                      className="cursor-pointer border-border-subtle bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated"
                     >
                       <span>Próxima questão</span>
                       <ChevronRight className="h-4 w-4" />

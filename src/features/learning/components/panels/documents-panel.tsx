@@ -31,7 +31,7 @@ export const DocumentsPanel = ({ entries }: DocumentsPanelProps) => {
 
   if (entries.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 p-10 text-center">
+      <div className="rounded-xl border border-dashed border-border-subtle bg-surface-secondary p-10 text-center">
         <FileText className="mx-auto mb-2.5 h-5 w-5 text-zinc-500" />
         <p className="text-sm font-medium text-zinc-200">
           Nenhuma leitura técnica disponível neste filtro
@@ -70,16 +70,16 @@ export const DocumentsPanel = ({ entries }: DocumentsPanelProps) => {
                   className={cn(
                     "flex w-full cursor-pointer flex-col gap-1 rounded-xl border px-3.5 py-3 text-left transition-colors",
                     active
-                      ? "border-zinc-700 bg-zinc-900 text-zinc-50"
-                      : "border-zinc-800/80 bg-zinc-950/60 text-zinc-400 hover:border-zinc-800 hover:bg-zinc-900/50 hover:text-zinc-200",
+                      ? "border-ubl-blue/55 bg-surface-elevated text-zinc-50"
+                      : "border-border-subtle bg-surface-secondary text-zinc-400 hover:border-border-strong hover:bg-surface-elevated hover:text-zinc-200",
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-500">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
                     <span className="truncate">
                       {entry.subjectName ?? entry.document.formatLabel}
                     </span>
                     {done && (
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-ubl-green" />
                     )}
                   </div>
                   <span className="line-clamp-2 text-xs font-medium leading-snug text-zinc-100">
@@ -95,11 +95,11 @@ export const DocumentsPanel = ({ entries }: DocumentsPanelProps) => {
         </aside>
       )}
 
-      <article className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-6 sm:p-8">
-        <header className="flex flex-col gap-4 border-b border-zinc-800/80 pb-5 sm:flex-row sm:items-start sm:justify-between">
+      <article className="rounded-xl border border-border-subtle bg-surface-secondary p-6 sm:p-8">
+        <header className="flex flex-col gap-4 border-b border-border-subtle pb-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5 text-xs text-zinc-400">
-              <span className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-medium text-zinc-300">
+              <span className="rounded-md border border-ubl-blue/35 bg-ubl-blue/12 px-2 py-0.5 font-medium text-sky-300">
                 {document.formatLabel}
               </span>
               <span className="inline-flex items-center gap-1 tabular-nums">
@@ -133,8 +133,8 @@ export const DocumentsPanel = ({ entries }: DocumentsPanelProps) => {
             className={cn(
               "shrink-0 cursor-pointer gap-1.5",
               isRead
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"
-                : "border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white",
+                ? "border-ubl-green/45 bg-ubl-green/15 text-ubl-green hover:bg-ubl-green/25"
+                : "border-border-strong bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated hover:text-white",
             )}
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -150,9 +150,9 @@ export const DocumentsPanel = ({ entries }: DocumentsPanelProps) => {
               </h3>
               <p className="text-sm leading-7 text-zinc-300">{section.body}</p>
               {section.codeOrFormula && (
-                <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-4">
+                <div className="overflow-x-auto rounded-lg border border-border-subtle bg-surface-tertiary p-4">
                   {section.codeLabel && (
-                    <p className="mb-2 font-mono text-[11px] text-zinc-500">
+                    <p className="mb-2 font-mono text-[11px] text-zinc-400">
                       {section.codeLabel}
                     </p>
                   )}
@@ -165,7 +165,7 @@ export const DocumentsPanel = ({ entries }: DocumentsPanelProps) => {
           ))}
 
           {document.keyTakeaways.length > 0 && (
-            <div className="rounded-lg border border-zinc-800/90 bg-zinc-950/70 p-4">
+            <div className="rounded-lg border border-border-subtle bg-surface-tertiary p-4">
               <p className="text-xs font-semibold text-zinc-200">
                 Pontos-chave para revisão
               </p>

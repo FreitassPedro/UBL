@@ -55,7 +55,7 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
 
   if (entries.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 p-10 text-center">
+      <div className="rounded-xl border border-dashed border-border-subtle bg-surface-secondary p-10 text-center">
         <FlaskConical className="mx-auto mb-2.5 h-5 w-5 text-zinc-500" />
         <p className="text-sm font-medium text-zinc-200">
           Nenhum laboratório prático disponível neste filtro
@@ -85,7 +85,7 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
           <p className="px-1 text-xs font-medium text-zinc-400">
             {`Laboratórios (${entries.length})`}
           </p>
-          <div className="max-h-[34rem] space-y-1.5 overflow-y-auto pr-1">
+          <div className="max-h-136 space-y-1.5 overflow-y-auto pr-1">
             {entries.map((entry) => {
               const active = entry.lab.id === lab.id;
               const done = completedLabs.has(entry.lab.id);
@@ -97,16 +97,16 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
                   className={cn(
                     "flex w-full cursor-pointer flex-col gap-1 rounded-xl border px-3.5 py-3 text-left transition-colors",
                     active
-                      ? "border-zinc-700 bg-zinc-900 text-zinc-50"
-                      : "border-zinc-800/80 bg-zinc-950/60 text-zinc-400 hover:border-zinc-800 hover:bg-zinc-900/50 hover:text-zinc-200",
+                      ? "border-ubl-green/55 bg-surface-elevated text-zinc-50"
+                      : "border-border-subtle bg-surface-secondary text-zinc-400 hover:border-border-strong hover:bg-surface-elevated hover:text-zinc-200",
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-500">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
                     <span className="truncate">
                       {entry.subjectName ?? entry.lab.difficulty}
                     </span>
                     {done && (
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-ubl-green" />
                     )}
                   </div>
                   <span className="line-clamp-2 text-xs font-medium leading-snug text-zinc-100">
@@ -122,15 +122,15 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
         </aside>
       )}
 
-      <article className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-6 sm:p-7">
-        <header className="flex flex-col gap-4 border-b border-zinc-800/80 pb-5 sm:flex-row sm:items-start sm:justify-between">
+      <article className="rounded-xl border border-border-subtle bg-surface-secondary p-6 sm:p-7">
+        <header className="flex flex-col gap-4 border-b border-border-subtle pb-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-              <span className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-medium text-zinc-200">
+              <span className="rounded-md border border-ubl-green/35 bg-ubl-green/12 px-2 py-0.5 font-medium text-ubl-green">
                 {`Nível ${lab.difficulty}`}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-zinc-300">
-                <Terminal className="h-3 w-3 text-zinc-500" />
+              <span className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-surface-tertiary px-2 py-0.5 text-zinc-300">
+                <Terminal className="h-3 w-3 text-zinc-400" />
                 <span>{lab.environment}</span>
               </span>
               <span className="inline-flex items-center gap-1 tabular-nums">
@@ -164,8 +164,8 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
             className={cn(
               "shrink-0 cursor-pointer gap-1.5",
               isDone
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"
-                : "border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white",
+                ? "border-ubl-green/45 bg-ubl-green/15 text-ubl-green hover:bg-ubl-green/25"
+                : "border-border-strong bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated hover:text-white",
             )}
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -174,7 +174,7 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
         </header>
 
         <div className="mt-6 space-y-6">
-          <div className="rounded-lg border border-zinc-800/80 bg-zinc-950/60 p-4">
+          <div className="rounded-lg border border-border-subtle bg-surface-tertiary p-4">
             <p className="text-xs font-semibold text-zinc-200">
               Objetivo técnico
             </p>
@@ -199,7 +199,7 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
                 return (
                   <li
                     key={task.id}
-                    className="rounded-lg border border-zinc-800/80 bg-zinc-950/70 p-3.5"
+                    className="rounded-lg border border-border-subtle bg-surface-tertiary p-3.5"
                   >
                     <label className="flex cursor-pointer items-start gap-3">
                       <Checkbox
@@ -231,19 +231,19 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
             </ul>
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
-            <div className="flex items-center justify-between border-b border-zinc-800/90 px-4 py-2.5">
+          <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-tertiary">
+            <div className="flex items-center justify-between border-b border-border-subtle px-4 py-2.5">
               <span className="font-mono text-xs text-zinc-400">
                 Código base (starter)
               </span>
               <button
                 type="button"
                 onClick={() => void handleCopyCode(lab.id, lab.starterCode)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border-subtle bg-surface-secondary px-2.5 py-1 text-xs text-zinc-300 transition-colors hover:bg-surface-elevated hover:text-white"
               >
                 {copiedLabId === lab.id ? (
                   <>
-                    <Check className="h-3 w-3 text-emerald-400" />
+                    <Check className="h-3 w-3 text-ubl-green" />
                     <span>Copiado</span>
                   </>
                 ) : (
@@ -259,7 +259,7 @@ export const LabsPanel = ({ entries }: LabsPanelProps) => {
             </pre>
           </div>
 
-          <div className="rounded-lg border border-zinc-800/80 bg-zinc-950/60 px-4 py-3 text-xs text-zinc-300 sm:text-sm">
+          <div className="rounded-lg border border-border-subtle bg-surface-tertiary px-4 py-3 text-xs text-zinc-300 sm:text-sm">
             <span className="font-semibold text-zinc-100">
               Critério de entrega:{" "}
             </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { getCourseVisualTheme } from "@/features/courses/components/catalog/course-theme";
 import QuickStudySearch, {
   StudySearchItem,
 } from "@/features/learning/components/search/quick-study-search";
@@ -23,6 +24,7 @@ import {
   MessagesSquare,
   Play,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
@@ -70,6 +72,7 @@ export const SubjectWorkspaceHeader = ({
   );
 
   const primaryTrack = subject.tracks[0];
+  const theme = getCourseVisualTheme(primaryTrack?.course.slug ?? "");
   const backHref = primaryTrack
     ? routes.myCourse(primaryTrack.course.slug, primaryTrack.semester.number)
     : routes.myCourse();
@@ -168,13 +171,22 @@ export const SubjectWorkspaceHeader = ({
   ] as const;
 
   return (
-    <header className="border-b border-zinc-800/80 bg-zinc-950/85">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-5 pt-7 pb-0 sm:px-8 sm:pt-9">
+    <header className="relative overflow-hidden border-b border-border-subtle bg-surface-primary">
+      <Image
+        src={theme.image}
+        alt={`Capa de ${subject.name}`}
+        fill
+        sizes="100vw"
+        className="object-cover opacity-25"
+      />
+      <div className="absolute inset-0 bg-linear-to-r from-surface-primary via-surface-primary/90 to-surface-primary/75" />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 pt-7 pb-0 sm:px-8 sm:pt-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href={backHref}
             prefetch={false}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{backLabel}</span>
@@ -198,7 +210,7 @@ export const SubjectWorkspaceHeader = ({
                       track.semester.number,
                     )}
                     prefetch={false}
-                    className="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-[11px] font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
+                    className="rounded border border-border-subtle bg-surface-secondary/90 px-2 py-0.5 text-[11px] font-medium text-zinc-200 transition-colors hover:border-border-strong hover:text-white"
                   >
                     {`${track.course.alternativeName || track.course.name} · Etapa ${track.semester.number}`}
                   </Link>
@@ -206,21 +218,21 @@ export const SubjectWorkspaceHeader = ({
               </div>
             )}
 
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               {subject.name}
             </h1>
 
-            <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">
+            <p className="max-w-2xl text-sm leading-relaxed text-zinc-300">
               {bundle.summaryDescription}
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-xl border border-zinc-800/90 bg-zinc-900/50 p-4 sm:min-w-72">
+          <div className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface-secondary/90 p-4 backdrop-blur-xs sm:min-w-72">
             <div className="flex items-center justify-between gap-4 text-xs">
-              <span className="text-zinc-400">
+              <span className="text-zinc-300">
                 {`${completedCount}/${orderedLessons.length} aulas`}
                 {subject.lessonsDurationSeconds > 0 && (
-                  <span className="ml-2 inline-flex items-center gap-1 text-zinc-500">
+                  <span className="ml-2 inline-flex items-center gap-1 text-zinc-400">
                     <Clock className="h-3 w-3" />
                     <span>
                       {formatDuration(subject.lessonsDurationSeconds)}
@@ -228,18 +240,21 @@ export const SubjectWorkspaceHeader = ({
                   </span>
                 )}
               </span>
-              <span className="font-mono font-semibold text-zinc-100">
+              <span className={cn("font-mono font-semibold", theme.accentText)}>
                 {`${percentage}%`}
               </span>
             </div>
 
-            <Progress value={percentage} className="h-1.5 bg-zinc-800" />
+            <Progress
+              value={percentage}
+              className="h-1.5 bg-surface-tertiary"
+            />
 
             {nextLesson && (
               <Button
                 asChild
                 size="sm"
-                className="h-8 w-full bg-zinc-100 font-medium text-zinc-950 hover:bg-white"
+                className={cn("h-8 w-full font-semibold", theme.buttonPrimary)}
               >
                 <Link
                   href={routes.lesson(nextLesson.id)}
@@ -276,13 +291,13 @@ export const SubjectWorkspaceHeader = ({
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-medium transition-colors sm:text-sm",
                   isActive
-                    ? "border-ubl-green text-zinc-50"
-                    : "border-transparent text-zinc-400 hover:border-zinc-700 hover:text-zinc-200",
+                    ? "border-ubl-green text-white"
+                    : "border-transparent text-zinc-400 hover:border-border-strong hover:text-zinc-200",
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
                 <span>{item.label}</span>
-                <span className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
+                <span className="rounded bg-surface-tertiary px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
                   {item.count}
                 </span>
               </Link>

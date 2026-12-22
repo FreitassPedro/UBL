@@ -16,7 +16,7 @@ interface BooksShelfPanelProps {
 export const BooksShelfPanel = ({ entries }: BooksShelfPanelProps) => {
   if (entries.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 p-10 text-center">
+      <div className="rounded-xl border border-dashed border-border-subtle bg-surface-secondary p-10 text-center">
         <BookOpen className="mx-auto mb-2.5 h-5 w-5 text-zinc-500" />
         <p className="text-sm font-medium text-zinc-200">
           Nenhuma obra recomendada disponível
@@ -30,16 +30,16 @@ export const BooksShelfPanel = ({ entries }: BooksShelfPanelProps) => {
       {entries.map(({ book, subjectName, subjectSlug }) => (
         <article
           key={`${subjectSlug ?? "subj"}-${book.id}`}
-          className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition-colors hover:border-zinc-700"
+          className="flex flex-col justify-between gap-4 rounded-xl border border-border-subtle bg-surface-secondary p-5 transition-colors hover:border-border-strong"
         >
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-medium text-zinc-300">
+                <span className="rounded-md border border-border-subtle bg-surface-tertiary px-2 py-0.5 font-medium text-zinc-300">
                   {book.level}
                 </span>
                 {book.isOpenAccess && (
-                  <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-300">
+                  <span className="rounded-md border border-ubl-green/35 bg-ubl-green/12 px-2 py-0.5 font-medium text-ubl-green">
                     Acesso aberto
                   </span>
                 )}
@@ -67,22 +67,24 @@ export const BooksShelfPanel = ({ entries }: BooksShelfPanelProps) => {
               {book.whyRead}
             </p>
 
-            <p className="rounded-lg border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 text-xs text-zinc-400">
-              <span className="font-medium text-zinc-200">Capítulos em foco: </span>
+            <p className="rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-xs text-zinc-400">
+              <span className="font-medium text-zinc-200">
+                Capítulos em foco:{" "}
+              </span>
               <span>{book.focusChapters}</span>
             </p>
           </div>
 
-          <div className="flex items-center justify-between border-t border-zinc-800/80 pt-3">
+          <div className="flex items-center justify-between border-t border-border-subtle pt-3">
             <a
               href={book.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-200 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-ubl-green transition-colors hover:underline"
             >
-              <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
+              <BookOpen className="h-3.5 w-3.5" />
               <span>Consultar referência</span>
-              <ExternalLink className="h-3 w-3 text-zinc-400" />
+              <ExternalLink className="h-3 w-3" />
             </a>
           </div>
         </article>
