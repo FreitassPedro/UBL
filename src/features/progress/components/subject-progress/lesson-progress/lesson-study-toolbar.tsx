@@ -5,14 +5,7 @@ import { Button } from "@/shared/components/ui/button";
 import { routes } from "@/shared/lib/routes";
 import { cn } from "@/shared/lib/utils";
 import { Subject } from "@/shared/types/course/subject.interface";
-import {
-  ArrowLeft,
-  FileText,
-  FlaskConical,
-  HelpCircle,
-  Maximize2,
-  Minimize2,
-} from "lucide-react";
+import { ArrowLeft, Maximize2, Minimize2 } from "lucide-react";
 import Link from "next/link";
 
 interface LessonStudyToolbarProps {
@@ -48,33 +41,6 @@ export const LessonStudyToolbar = ({
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
-        <div className="hidden items-center gap-1 md:flex">
-          <Link
-            href={routes.subjectReadings(subject.slug)}
-            prefetch={false}
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-border-subtle bg-surface-secondary px-2.5 text-xs text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
-          >
-            <FileText className="h-3 w-3 text-ubl-blue" />
-            <span>Leituras</span>
-          </Link>
-          <Link
-            href={routes.subjectLabs(subject.slug)}
-            prefetch={false}
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-border-subtle bg-surface-secondary px-2.5 text-xs text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
-          >
-            <FlaskConical className="h-3 w-3 text-ubl-green" />
-            <span>Lab</span>
-          </Link>
-          <Link
-            href={routes.subjectQuestions(subject.slug)}
-            prefetch={false}
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-border-subtle bg-surface-secondary px-2.5 text-xs text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
-          >
-            <HelpCircle className="h-3 w-3 text-ubl-purple" />
-            <span>Questões</span>
-          </Link>
-        </div>
-
         <Button
           type="button"
           variant="ghost"

@@ -59,77 +59,67 @@ export const LessonStudyTabs = ({
     },
   ];
 
+  const availableResourceLinks = [
+    {
+      href: routes.subjectReadings(subject.slug),
+      label: "Leituras técnicas",
+      count: bundle.documents.length,
+      icon: FileText,
+      iconClassName: "text-ubl-blue",
+    },
+    {
+      href: routes.subjectLabs(subject.slug),
+      label: "Laboratórios práticos",
+      count: bundle.labs.length,
+      icon: FlaskConical,
+      iconClassName: "text-ubl-green",
+    },
+    {
+      href: routes.subjectQuestions(subject.slug),
+      label: "Questões de fixação",
+      count: bundle.questions.length,
+      icon: HelpCircle,
+      iconClassName: "text-ubl-purple",
+    },
+    {
+      href: routes.subjectBooks(subject.slug),
+      label: "Bibliografia recomendada",
+      count: bundle.curatedBooks.length,
+      icon: BookOpen,
+      iconClassName: "text-ubl-green",
+    },
+    {
+      href: routes.subjectCommunity(subject.slug),
+      label: "Fórum da disciplina",
+      count: bundle.discussions.length,
+      icon: MessagesSquare,
+      iconClassName: "text-ubl-blue",
+    },
+  ].filter((item) => item.count > 0);
+
   const renderResourcesOverview = () => (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Link
-          href={routes.subjectReadings(subject.slug)}
-          prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
-        >
-          <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <FileText className="h-4 w-4 text-ubl-blue" />
-            <span>Leituras técnicas</span>
-          </span>
-          <span className="font-mono text-zinc-400">
-            {bundle.documents.length}
-          </span>
-        </Link>
-
-        <Link
-          href={routes.subjectLabs(subject.slug)}
-          prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
-        >
-          <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <FlaskConical className="h-4 w-4 text-ubl-green" />
-            <span>Laboratórios práticos</span>
-          </span>
-          <span className="font-mono text-zinc-400">{bundle.labs.length}</span>
-        </Link>
-
-        <Link
-          href={routes.subjectQuestions(subject.slug)}
-          prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
-        >
-          <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <HelpCircle className="h-4 w-4 text-ubl-purple" />
-            <span>Questões de fixação</span>
-          </span>
-          <span className="font-mono text-zinc-400">
-            {bundle.questions.length}
-          </span>
-        </Link>
-
-        <Link
-          href={routes.subjectBooks(subject.slug)}
-          prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
-        >
-          <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <BookOpen className="h-4 w-4 text-ubl-green" />
-            <span>Bibliografia recomendada</span>
-          </span>
-          <span className="font-mono text-zinc-400">
-            {bundle.curatedBooks.length}
-          </span>
-        </Link>
-
-        <Link
-          href={routes.subjectCommunity(subject.slug)}
-          prefetch={false}
-          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
-        >
-          <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
-            <MessagesSquare className="h-4 w-4 text-ubl-blue" />
-            <span>Fórum da disciplina</span>
-          </span>
-          <span className="font-mono text-zinc-400">
-            {bundle.discussions.length}
-          </span>
-        </Link>
-      </div>
+      {availableResourceLinks.length > 0 && (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {availableResourceLinks.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={false}
+                className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface-secondary p-4 text-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
+              >
+                <span className="inline-flex items-center gap-2 font-medium text-zinc-200">
+                  <Icon className={cn("h-4 w-4", item.iconClassName)} />
+                  <span>{item.label}</span>
+                </span>
+                <span className="font-mono text-zinc-400">{item.count}</span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
       <LessonSubjectOverview subject={subject} />
     </div>

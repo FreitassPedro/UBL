@@ -15,15 +15,7 @@ import { formatDuration } from "@/shared/lib/time";
 import { cn } from "@/shared/lib/utils";
 import { Lesson } from "@/shared/types/course/lesson.interface";
 import { Subject } from "@/shared/types/course/subject.interface";
-import {
-  Bookmark,
-  BookOpen,
-  Check,
-  FileText,
-  FlaskConical,
-  HelpCircle,
-  Search,
-} from "lucide-react";
+import { Bookmark, Check, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -83,11 +75,11 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
     id: LessonListFilter;
     label: string;
   }> = [
-    { id: "all", label: "Todas" },
-    { id: "pending", label: "Pendentes" },
-    { id: "completed", label: "Concluídas" },
-    { id: "bookmarked", label: "Salvas" },
-  ];
+      { id: "all", label: "Todas" },
+      { id: "pending", label: "Pendentes" },
+      { id: "completed", label: "Concluídas" },
+      { id: "bookmarked", label: "Salvas" },
+    ];
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
@@ -213,102 +205,6 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
       </section>
 
       <aside className="space-y-4">
-        <div className="space-y-3 rounded-xl border border-border-subtle bg-surface-secondary p-4">
-          <h2 className="text-xs font-semibold text-zinc-200">
-            Materiais complementares
-          </h2>
-          <p className="text-xs leading-relaxed text-zinc-400">
-            Estude além das videoaulas acessando as áreas dedicadas desta disciplina:
-          </p>
-          <div className="space-y-1.5 text-xs">
-            <Link
-              href={routes.subjectReadings(subject.slug)}
-              prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
-            >
-              <span className="inline-flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 text-ubl-blue" />
-                <span>Leituras técnicas</span>
-              </span>
-              <span
-                className={cn(
-                  bundle.documents.length > 0
-                    ? "font-mono text-zinc-400"
-                    : "text-[11px] text-zinc-500",
-                )}
-              >
-                {bundle.documents.length > 0
-                  ? bundle.documents.length
-                  : "Em curadoria"}
-              </span>
-            </Link>
-
-            <Link
-              href={routes.subjectLabs(subject.slug)}
-              prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
-            >
-              <span className="inline-flex items-center gap-2">
-                <FlaskConical className="h-3.5 w-3.5 text-ubl-green" />
-                <span>Laboratórios práticos</span>
-              </span>
-              <span
-                className={cn(
-                  bundle.labs.length > 0
-                    ? "font-mono text-zinc-400"
-                    : "text-[11px] text-zinc-500",
-                )}
-              >
-                {bundle.labs.length > 0 ? bundle.labs.length : "Em curadoria"}
-              </span>
-            </Link>
-
-            <Link
-              href={routes.subjectQuestions(subject.slug)}
-              prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
-            >
-              <span className="inline-flex items-center gap-2">
-                <HelpCircle className="h-3.5 w-3.5 text-ubl-purple" />
-                <span>Questões de fixação</span>
-              </span>
-              <span
-                className={cn(
-                  bundle.questions.length > 0
-                    ? "font-mono text-zinc-400"
-                    : "text-[11px] text-zinc-500",
-                )}
-              >
-                {bundle.questions.length > 0
-                  ? bundle.questions.length
-                  : "Em curadoria"}
-              </span>
-            </Link>
-
-            <Link
-              href={routes.subjectBooks(subject.slug)}
-              prefetch={false}
-              className="flex items-center justify-between rounded-lg border border-border-subtle bg-surface-tertiary px-3 py-2 text-zinc-300 transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-white"
-            >
-              <span className="inline-flex items-center gap-2">
-                <BookOpen className="h-3.5 w-3.5 text-ubl-green" />
-                <span>Bibliografia comentada</span>
-              </span>
-              <span
-                className={cn(
-                  bundle.curatedBooks.length > 0
-                    ? "font-mono text-zinc-400"
-                    : "text-[11px] text-zinc-500",
-                )}
-              >
-                {bundle.curatedBooks.length > 0
-                  ? bundle.curatedBooks.length
-                  : "Em curadoria"}
-              </span>
-            </Link>
-          </div>
-        </div>
-
         <div className="space-y-2.5 rounded-xl border border-border-subtle bg-surface-secondary p-4">
           <h2 className="text-xs font-semibold text-zinc-200">
             Pré-requisitos recomendados

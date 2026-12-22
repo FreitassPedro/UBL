@@ -19,19 +19,13 @@ export const CourseProgressDashboard = ({
 }: CourseProgressDashboardProps) => {
   const theme = useMemo(() => getCourseVisualTheme(course.slug), [course.slug]);
 
-  const { bundlesBySlug, searchItems, practiceCount, libraryCount } = useMemo(
-    () => {
-      const resources = aggregateCourseResources(course);
-      return {
-        bundlesBySlug: resources.bundlesBySlug,
-        searchItems: buildCourseSearchItems(resources),
-        practiceCount: resources.allLabs.length + resources.allQuestions.length,
-        libraryCount:
-          resources.allDocuments.length + resources.allBooks.length,
-      };
-    },
-    [course],
-  );
+  const { bundlesBySlug, searchItems } = useMemo(() => {
+    const resources = aggregateCourseResources(course);
+    return {
+      bundlesBySlug: resources.bundlesBySlug,
+      searchItems: buildCourseSearchItems(resources),
+    };
+  }, [course]);
 
   return (
     <div className="flex w-full flex-col bg-surface-primary">
@@ -39,8 +33,6 @@ export const CourseProgressDashboard = ({
         course={course}
         theme={theme}
         searchItems={searchItems}
-        practiceCount={practiceCount}
-        libraryCount={libraryCount}
       />
 
       <Separator
