@@ -4,16 +4,13 @@ import { QuestionCard } from "@/features/learning/components/panels/questions/qu
 import { QuestionsEmptyState } from "@/features/learning/components/panels/questions/questions-empty-state";
 import { QuestionsFilterBar } from "@/features/learning/components/panels/questions/questions-filter-bar";
 import { QuestionsNavigator } from "@/features/learning/components/panels/questions/questions-navigator";
-import { QuestionsStatsBar } from "@/features/learning/components/panels/questions/questions-stats-bar";
 import type {
   QuestionDifficultyFilter,
   QuestionEntry,
-  QuestionStats,
   QuestionStatusFilter,
 } from "@/features/learning/components/panels/questions/types";
 import {
   clearQuestionAnswer,
-  resetQuestionAnswers,
   submitQuestionAnswer,
   useLearningActivity,
 } from "@/features/learning/stores/learning-activity-store";
@@ -22,6 +19,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 interface QuestionsPanelProps {
   entries: QuestionEntry[];
   backToLessonsHref?: string;
+  onBackToLessons?: () => void;
+  contentFilter?: string;
+  onContentFilterChange?: (next: string) => void;
 }
 
 const OPTION_KEYS = ["a", "b", "c", "d", "e", "f"] as const;
@@ -42,17 +42,34 @@ const isEditableElement = (target: EventTarget | null): boolean => {
 export const QuestionsPanel = ({
   entries,
   backToLessonsHref,
+  onBackToLessons,
+  contentFilter: controlledContentFilter,
+  onContentFilterChange,
 }: QuestionsPanelProps) => {
   const { questionAnswers } = useLearningActivity();
   const [difficultyFilter, setDifficultyFilter] =
     useState<QuestionDifficultyFilter>("Todas");
   const [statusFilter, setStatusFilter] = useState<QuestionStatusFilter>("all");
-  const [contentFilter, setContentFilter] = useState<string>("all");
+  const [internalContentFilter, setInternalContentFilter] =
+    useState<string>("all");
   const [activeIndex, setActiveIndex] = useState(0);
   const [pendingSelection, setPendingSelection] = useState<{
     questionId: string;
     optionId: string;
   } | null>(null);
+
+  const contentFilter = controlledContentFilter ?? internalContentFilter;
+
+  const setContentFilter = useCallback(
+    (next: string) => {
+      if (onContentFilterChange) {
+        onContentFilterChange(next);
+      } else {
+        setInternalContentFilter(next);
+      }
+    },
+    [onContentFilterChange],
+  );
 
   const contents = useMemo(() => {
     const seen = new Set<string>();
@@ -65,27 +82,6 @@ export const QuestionsPanel = ({
     }
     return list;
   }, [entries]);
-
-  const stats = useMemo<QuestionStats>(() => {
-    let answered = 0;
-    let correct = 0;
-    for (const { question } of entries) {
-      const userAnswer = questionAnswers[question.id];
-      if (userAnswer) {
-        answered += 1;
-        if (userAnswer === question.correctOptionId) {
-          correct += 1;
-        }
-      }
-    }
-    const total = entries.length;
-    const wrong = answered - correct;
-    const pending = total - answered;
-    const accuracyPercent =
-      answered > 0 ? Math.round((correct / answered) * 100) : 0;
-
-    return { total, answered, correct, wrong, pending, accuracyPercent };
-  }, [entries, questionAnswers]);
 
   const filtered = useMemo(() => {
     return entries.filter(({ question }) => {
@@ -128,8 +124,7 @@ export const QuestionsPanel = ({
     ? questionAnswers[currentQuestion.id]
     : undefined;
   const pendingOptionId =
-    currentQuestion &&
-      pendingSelection?.questionId === currentQuestion.id
+    currentQuestion && pendingSelection?.questionId === currentQuestion.id
       ? pendingSelection.optionId
       : null;
 
@@ -146,33 +141,20 @@ export const QuestionsPanel = ({
     setActiveIndex(0);
   }, []);
 
-  const handleContentChange = useCallback((next: string) => {
-    setContentFilter(next);
-    setActiveIndex(0);
-  }, []);
+  const handleContentChange = useCallback(
+    (next: string) => {
+      setContentFilter(next);
+      setActiveIndex(0);
+    },
+    [setContentFilter],
+  );
 
   const handleClearFilters = useCallback(() => {
     setDifficultyFilter("Todas");
     setStatusFilter("all");
     setContentFilter("all");
     setActiveIndex(0);
-  }, []);
-
-  const handleReviewWrong = useCallback(() => {
-    setDifficultyFilter("Todas");
-    setContentFilter("all");
-    setStatusFilter("wrong");
-    setActiveIndex(0);
-  }, []);
-
-  const handleResetAll = useCallback(() => {
-    resetQuestionAnswers(entries.map((item) => item.question.id));
-    setPendingSelection(null);
-    if (statusFilter === "wrong" || statusFilter === "correct") {
-      setStatusFilter("all");
-    }
-    setActiveIndex(0);
-  }, [entries, statusFilter]);
+  }, [setContentFilter]);
 
   const handleSelectOption = useCallback(
     (optionId: string) => {
@@ -294,6 +276,7 @@ export const QuestionsPanel = ({
       <QuestionsEmptyState
         mode="no-content"
         backToLessonsHref={backToLessonsHref}
+        onBackToLessons={onBackToLessons}
       />
     );
   }

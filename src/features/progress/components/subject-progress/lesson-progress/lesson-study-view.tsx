@@ -1,17 +1,21 @@
 "use client";
 
 import DocumentsPanel from "@/features/learning/components/panels/documents-panel";
+import QuestionsPanel from "@/features/learning/components/panels/questions-panel";
 import { getSubjectResourceBundle } from "@/features/learning/lib/subject-resources";
 import LessonActionBar from "@/features/progress/components/subject-progress/lesson-progress/lesson-action-bar";
-import LessonPlaylistRail from "@/features/progress/components/subject-progress/lesson-progress/lesson-playlist-rail";
+import LessonPlaylistRail, {
+  type LessonSidebarView,
+} from "@/features/progress/components/subject-progress/lesson-progress/lesson-playlist-rail";
 import LessonStudyTabs from "@/features/progress/components/subject-progress/lesson-progress/lesson-study-tabs";
 import LessonStudyToolbar from "@/features/progress/components/subject-progress/lesson-progress/lesson-study-toolbar";
 import useUserLessonProgress from "@/features/progress/hooks/use-user-lesson-progress";
 import { VideoPlayer } from "@/shared/components/common/video-player";
+import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/lib/utils";
 import { Lesson } from "@/shared/types/course/lesson.interface";
 import { Subject } from "@/shared/types/course/subject.interface";
-import { FileText, PlayCircle } from "lucide-react";
+import { ArrowLeft, FileText, PlayCircle } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
 type StageMode = "video" | "reading";
@@ -31,6 +35,8 @@ export const LessonStudyView = ({
     useUserLessonProgress();
 
   const [stageMode, setStageMode] = useState<StageMode>("video");
+  const [sidebarView, setSidebarView] = useState<LessonSidebarView>("playlist");
+  const [selectedContent, setSelectedContent] = useState<string>("all");
   const [isPlaylistOpen, setIsPlaylistOpen] = useState(true);
   const [isFocusMode, setIsFocusMode] = useState(false);
 
@@ -58,6 +64,11 @@ export const LessonStudyView = ({
     [progress.lessons],
   );
 
+  const questionEntries = useMemo(
+    () => bundle.questions.map((question) => ({ question })),
+    [bundle.questions],
+  );
+
   const isCurrentCompleted = completedLessonIds.has(currentLesson.id);
 
   const handleToggleLesson = useCallback(
@@ -83,6 +94,14 @@ export const LessonStudyView = ({
     setIsPlaylistOpen(false);
   }, []);
 
+  const handleBackToLesson = useCallback(() => {
+    setSidebarView("playlist");
+  }, []);
+
+  const handleOpenQuestions = useCallback(() => {
+    setSidebarView("questions");
+  }, []);
+
   return (
     <div className="flex min-h-0 flex-1 overflow-hidden">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:overflow-y-auto">
@@ -92,73 +111,116 @@ export const LessonStudyView = ({
           onToggleFocusMode={handleToggleFocusMode}
         />
 
-        <div className="mx-auto w-full max-w-5xl space-y-5 px-4 py-4 sm:px-6 sm:py-5">
-          {bundle.documents.length > 0 && (
-            <div className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-surface-secondary p-1">
-              <button
+        {sidebarView === "questions" ? (
+          <div className="mx-auto w-full max-w-5xl space-y-5 px-4 py-5 sm:px-6 sm:py-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+              <div className="space-y-1">
+                <p className="text-xs font-medium text-ubl-blue">
+                  {selectedContent === "all"
+                    ? "Todas as listas"
+                    : selectedContent}
+                </p>
+                <h1 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+                  {`Questões · ${subject.name}`}
+                </h1>
+              </div>
+
+              <Button
                 type="button"
-                onClick={() => setStageMode("video")}
-                className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors",
-                  stageMode === "video"
-                    ? "bg-surface-elevated text-zinc-50"
-                    : "text-zinc-400 hover:text-zinc-200",
-                )}
+                size="sm"
+                variant="outline"
+                onClick={handleBackToLesson}
+                className="cursor-pointer border-border-strong bg-surface-secondary text-zinc-200 hover:bg-surface-elevated hover:text-white"
               >
-                <PlayCircle className="h-3.5 w-3.5 text-ubl-green" />
-                <span>Videoaula</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setStageMode("reading")}
-                className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors",
-                  stageMode === "reading"
-                    ? "bg-surface-elevated text-zinc-50"
-                    : "text-zinc-400 hover:text-zinc-200",
-                )}
-              >
-                <FileText className="h-3.5 w-3.5 text-ubl-blue" />
-                <span>Texto de apoio</span>
-              </button>
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Voltar para a aula</span>
+              </Button>
             </div>
-          )}
 
-          {stageMode === "video" ? (
-            <VideoPlayer key={currentLesson.id} url={currentLesson.embedUrl} />
-          ) : (
-            <DocumentsPanel
-              entries={bundle.documents.map((document) => ({ document }))}
+            <QuestionsPanel
+              key={selectedContent}
+              entries={questionEntries}
+              contentFilter={selectedContent}
+              onContentFilterChange={setSelectedContent}
+              onBackToLessons={handleBackToLesson}
             />
-          )}
+          </div>
+        ) : (
+          <div className="mx-auto w-full max-w-5xl space-y-5 px-4 py-4 sm:px-6 sm:py-5">
+            {bundle.documents.length > 0 && (
+              <div className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-surface-secondary p-1">
+                <button
+                  type="button"
+                  onClick={() => setStageMode("video")}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors",
+                    stageMode === "video"
+                      ? "bg-surface-elevated text-zinc-50"
+                      : "text-zinc-400 hover:text-zinc-200",
+                  )}
+                >
+                  <PlayCircle className="h-3.5 w-3.5 text-ubl-green" />
+                  <span>Videoaula</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStageMode("reading")}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors",
+                    stageMode === "reading"
+                      ? "bg-surface-elevated text-zinc-50"
+                      : "text-zinc-400 hover:text-zinc-200",
+                  )}
+                >
+                  <FileText className="h-3.5 w-3.5 text-ubl-blue" />
+                  <span>Texto de apoio</span>
+                </button>
+              </div>
+            )}
 
-          <LessonActionBar
-            currentLesson={currentLesson}
-            previousLesson={previousLesson}
-            nextLesson={nextLesson}
-            isCompleted={isCurrentCompleted}
-            onToggleCompleted={handleToggleCurrentCompleted}
-          />
+            {stageMode === "video" ? (
+              <VideoPlayer key={currentLesson.id} url={currentLesson.embedUrl} />
+            ) : (
+              <DocumentsPanel
+                entries={bundle.documents.map((document) => ({ document }))}
+              />
+            )}
 
-          <LessonStudyTabs
-            subject={subject}
-            bundle={bundle}
-            lessons={orderedLessons}
-            currentLesson={currentLesson}
-            completedLessonIds={completedLessonIds}
-            isLoading={isLoading}
-            onToggleLessonProgress={handleToggleLesson}
-          />
-        </div>
+            <LessonActionBar
+              currentLesson={currentLesson}
+              previousLesson={previousLesson}
+              nextLesson={nextLesson}
+              isCompleted={isCurrentCompleted}
+              onToggleCompleted={handleToggleCurrentCompleted}
+            />
+
+            <LessonStudyTabs
+              subject={subject}
+              bundle={bundle}
+              lessons={orderedLessons}
+              currentLesson={currentLesson}
+              completedLessonIds={completedLessonIds}
+              isLoading={isLoading}
+              onToggleLessonProgress={handleToggleLesson}
+              onOpenQuestions={handleOpenQuestions}
+            />
+          </div>
+        )}
       </div>
 
       <LessonPlaylistRail
+        subjectName={subject.name}
         currentLesson={currentLesson}
         lessons={orderedLessons}
+        questions={bundle.questions}
         completedLessonIds={completedLessonIds}
         isLoading={isLoading}
         isOpen={isPlaylistOpen}
         isFocusMode={isFocusMode}
+        activeView={sidebarView}
+        selectedContent={selectedContent}
+        onChangeView={setSidebarView}
+        onSelectContent={setSelectedContent}
         onOpen={handleOpenPlaylist}
         onClose={handleClosePlaylist}
         onToggleLessonProgress={handleToggleLesson}

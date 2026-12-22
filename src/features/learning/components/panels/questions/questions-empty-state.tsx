@@ -8,6 +8,7 @@ import { memo } from "react";
 interface QuestionsEmptyStateProps {
   mode: "no-content" | "no-matches";
   backToLessonsHref?: string;
+  onBackToLessons?: () => void;
   onClearFilters?: () => void;
 }
 
@@ -16,7 +17,12 @@ const CONTRIBUTE_ISSUE_URL =
   encodeURIComponent("[Questões] Sugestão de banco de questões");
 
 export const QuestionsEmptyState = memo(
-  ({ mode, backToLessonsHref, onClearFilters }: QuestionsEmptyStateProps) => {
+  ({
+    mode,
+    backToLessonsHref,
+    onBackToLessons,
+    onClearFilters,
+  }: QuestionsEmptyStateProps) => {
     if (mode === "no-matches") {
       return (
         <div className="rounded-xl border border-dashed border-border-subtle bg-surface-secondary p-10 text-center">
@@ -56,18 +62,31 @@ export const QuestionsEmptyState = memo(
         </p>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-          {backToLessonsHref && (
+          {onBackToLessons ? (
             <Button
-              asChild
+              type="button"
               size="sm"
               variant="outline"
-              className="border-border-strong bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated hover:text-white"
+              onClick={onBackToLessons}
+              className="cursor-pointer border-border-strong bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated hover:text-white"
             >
-              <Link href={backToLessonsHref} prefetch={false}>
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Voltar às aulas</span>
-              </Link>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Voltar às aulas</span>
             </Button>
+          ) : (
+            backToLessonsHref && (
+              <Button
+                asChild
+                size="sm"
+                variant="outline"
+                className="border-border-strong bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated hover:text-white"
+              >
+                <Link href={backToLessonsHref} prefetch={false}>
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Voltar às aulas</span>
+                </Link>
+              </Button>
+            )
           )}
 
           <Button

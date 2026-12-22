@@ -32,6 +32,7 @@ interface LessonStudyTabsProps {
   completedLessonIds: ReadonlySet<string>;
   isLoading: boolean;
   onToggleLessonProgress: (lessonId: string) => void;
+  onOpenQuestions: () => void;
 }
 
 export const LessonStudyTabs = ({
@@ -42,6 +43,7 @@ export const LessonStudyTabs = ({
   completedLessonIds,
   isLoading,
   onToggleLessonProgress,
+  onOpenQuestions,
 }: LessonStudyTabsProps) => {
   const [desktopTab, setDesktopTab] = useState<DesktopStudyTab>("notes");
   const [mobileTab, setMobileTab] = useState<StudyTab>("playlist");
@@ -73,13 +75,6 @@ export const LessonStudyTabs = ({
       count: bundle.labs.length,
       icon: FlaskConical,
       iconClassName: "text-ubl-green",
-    },
-    {
-      href: routes.subjectQuestions(subject.slug),
-      label: "Questões de fixação",
-      count: bundle.questions.length,
-      icon: HelpCircle,
-      iconClassName: "text-ubl-purple",
     },
     {
       href: routes.subjectBooks(subject.slug),
@@ -164,6 +159,20 @@ export const LessonStudyTabs = ({
           <span className="rounded bg-surface-tertiary px-1.5 py-0.5 font-mono text-[10px]">
             {lessons.length}
           </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenQuestions}
+          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:bg-surface-secondary hover:text-zinc-200 lg:hidden"
+        >
+          <HelpCircle className="h-3.5 w-3.5" />
+          <span>Questões</span>
+          {bundle.questions.length > 0 && (
+            <span className="rounded bg-surface-tertiary px-1.5 py-0.5 font-mono text-[10px]">
+              {bundle.questions.length}
+            </span>
+          )}
         </button>
 
         {studyTabs.map((tab) => {
