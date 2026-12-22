@@ -66,37 +66,75 @@ const sampleMathSubject: Subject = {
   ],
 };
 
+const sampleStage1Subject: Subject = {
+  id: "sub-cd",
+  slug: "circuitos-digitais",
+  name: "Circuitos Digitais",
+  description: null,
+  category: "Computação",
+  number: 1,
+  lessons: 93,
+  lessonsDurationSeconds: 109980,
+  firstLessonId: "l-cd-1",
+  books: [],
+  prerequisites: [],
+  tracks: [
+    {
+      number: 1,
+      course: {
+        slug: "ciencia-da-computacao",
+        name: "Ciência da Computação",
+        alternativeName: null,
+      },
+      semester: { id: "sem-cc-1", number: 1 },
+    },
+  ],
+};
+
 describe("multimodal learning resources & integrated AI track", () => {
-  it("resolves curated multimodal bundles and merges database books without duplicates", () => {
+  it("resolves curated bundles honestly without synthetic documents or forum threads", () => {
     const bundle = getSubjectResourceBundle(sampleAISubject);
 
     expect(bundle.accentDomain).toBe("ia");
-    expect(bundle.documents.length).toBeGreaterThanOrEqual(2);
+    expect(bundle.documents).toHaveLength(0);
+    expect(bundle.discussions).toHaveLength(0);
     expect(bundle.labs.length).toBeGreaterThanOrEqual(2);
     expect(bundle.questions.length).toBeGreaterThanOrEqual(3);
-    expect(bundle.discussions.length).toBeGreaterThanOrEqual(1);
     expect(
       bundle.curatedBooks.some((b) => b.url === "https://example.com/papers"),
     ).toBe(true);
 
     const lesson1Format = getLessonFormatDescriptor(bundle, 1, 5);
     expect(lesson1Format.hasLab).toBe(true);
-    expect(lesson1Format.hasDocument).toBe(true);
+    expect(lesson1Format.hasDocument).toBe(false);
     expect(lesson1Format.hasQuestions).toBe(true);
   });
 
-  it("synthesizes domain-aware documents, labs, questions, books, and discussions for any catalog subject", () => {
+  it("returns empty complementary arrays for uncurated catalog subjects", () => {
     const mathBundle = getSubjectResourceBundle(sampleMathSubject);
 
     expect(mathBundle.accentDomain).toBe("matematica");
-    expect(mathBundle.documents).toHaveLength(1);
-    expect(mathBundle.labs).toHaveLength(1);
-    expect(mathBundle.questions).toHaveLength(2);
-    expect(mathBundle.curatedBooks.length).toBeGreaterThanOrEqual(1);
-    expect(mathBundle.discussions).toHaveLength(1);
+    expect(mathBundle.documents).toHaveLength(0);
+    expect(mathBundle.labs).toHaveLength(0);
+    expect(mathBundle.questions).toHaveLength(0);
+    expect(mathBundle.curatedBooks).toHaveLength(0);
+    expect(mathBundle.discussions).toHaveLength(0);
+
+    const format = getLessonFormatDescriptor(mathBundle, 1, 18);
+    expect(format.tags).toEqual(["Vídeo"]);
   });
 
-  it("aggregates multimodal resources across an integrated course and resolves course themes", () => {
+  it("attaches verified question banks to core Stage 1 subjects without fabricating docs or labs", () => {
+    const cdBundle = getSubjectResourceBundle(sampleStage1Subject);
+
+    expect(cdBundle.accentDomain).toBe("computacao");
+    expect(cdBundle.questions.length).toBeGreaterThanOrEqual(5);
+    expect(cdBundle.documents).toHaveLength(0);
+    expect(cdBundle.labs).toHaveLength(0);
+    expect(cdBundle.discussions).toHaveLength(0);
+  });
+
+  it("aggregates real resources across a course and resolves course themes", () => {
     const aiTheme = getCourseVisualTheme("inteligencia-artificial");
     expect(aiTheme.domain).toBe("ia");
 
@@ -111,17 +149,17 @@ describe("multimodal learning resources & integrated AI track", () => {
           id: "s-1",
           number: 1,
           subjectsDurationSeconds: 28040,
-          subjects: [sampleAISubject, sampleMathSubject],
+          subjects: [sampleAISubject, sampleMathSubject, sampleStage1Subject],
         },
       ],
     };
 
     const aggregated = aggregateCourseResources(course);
-    expect(aggregated.subjects).toHaveLength(2);
-    expect(aggregated.allLabs.length).toBeGreaterThanOrEqual(3);
-    expect(aggregated.allDocuments.length).toBeGreaterThanOrEqual(3);
-    expect(aggregated.allQuestions.length).toBeGreaterThanOrEqual(5);
-    expect(aggregated.allBooks.length).toBeGreaterThanOrEqual(4);
-    expect(aggregated.allDiscussions.length).toBeGreaterThanOrEqual(2);
+    expect(aggregated.subjects).toHaveLength(3);
+    expect(aggregated.allLabs.length).toBeGreaterThanOrEqual(2);
+    expect(aggregated.allDocuments).toHaveLength(0);
+    expect(aggregated.allDiscussions).toHaveLength(0);
+    expect(aggregated.allQuestions.length).toBeGreaterThanOrEqual(8);
+    expect(aggregated.allBooks.length).toBeGreaterThanOrEqual(3);
   });
 });

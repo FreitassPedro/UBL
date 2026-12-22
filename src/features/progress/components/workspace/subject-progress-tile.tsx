@@ -50,6 +50,22 @@ export const SubjectProgressTile = memo(
     status,
 
   }: SubjectProgressTileProps) => {
+    const resourceParts: string[] = [];
+    if (bundle.documents.length > 0) {
+      resourceParts.push(
+        `${bundle.documents.length} ${bundle.documents.length === 1 ? "texto" : "textos"}`,
+      );
+    }
+    if (bundle.labs.length > 0) {
+      resourceParts.push(
+        `${bundle.labs.length} ${bundle.labs.length === 1 ? "lab" : "labs"}`,
+      );
+    }
+    if (bundle.questions.length > 0) {
+      resourceParts.push(
+        `${bundle.questions.length} ${bundle.questions.length === 1 ? "questão" : "questões"}`,
+      );
+    }
 
     return (
       <Link
@@ -105,9 +121,11 @@ export const SubjectProgressTile = memo(
                     <span>{formatDuration(subject.lessonsDurationSeconds)}</span>
                   </span>
                 ) : null}
-                <span className="text-zinc-500">
-                  {`· ${bundle.documents.length} texto · ${bundle.labs.length} lab · ${bundle.questions.length} questões`}
-                </span>
+                {resourceParts.length > 0 && (
+                  <span className="text-zinc-500">
+                    {`· ${resourceParts.join(" · ")}`}
+                  </span>
+                )}
               </div>
 
               <ChevronRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-200" />

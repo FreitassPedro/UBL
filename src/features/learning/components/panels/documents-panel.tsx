@@ -34,7 +34,11 @@ export const DocumentsPanel = ({ entries }: DocumentsPanelProps) => {
       <div className="rounded-xl border border-dashed border-border-subtle bg-surface-secondary p-10 text-center">
         <FileText className="mx-auto mb-2.5 h-5 w-5 text-zinc-500" />
         <p className="text-sm font-medium text-zinc-200">
-          Nenhuma leitura técnica disponível neste filtro
+          Leituras técnicas em fase de curadoria
+        </p>
+        <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-zinc-400">
+          Ainda não há leituras técnicas recomendadas para esta disciplina. Esta
+          área está em fase de curadoria e não exibe textos genéricos.
         </p>
       </div>
     );

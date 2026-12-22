@@ -1,5 +1,6 @@
 type LabDifficulty = "Iniciante" | "Intermediário" | "Avançado";
-export type QuestionDifficulty = "Fundamento" | "Aplicação" | "Desafio";
+export type QuestionDifficulty = "Fácil" | "Médio" | "Difícil";
+type QuestionReviewStatus = "mock" | "draft" | "reviewed";
 
 interface SubjectDocumentSection {
   heading: string;
@@ -44,18 +45,27 @@ export interface SubjectLab {
 interface SubjectQuestionOption {
   id: string;
   text: string;
+  /** Optional rationale explaining why this specific distractor is wrong (or right). */
+  feedback?: string;
 }
 
 export interface SubjectQuestion {
   id: string;
-  subjectSlug: string;
+  /** Chave canônica do conteúdo/matéria, compartilhada entre cursos e playlists distintas (ex.: "calculo-i"). */
+  contentKey: string;
+  /** Conteúdo específico cobrado na questão (ex.: "Limites", "Sistemas de Numeração"). */
+  content: string;
   prompt: string;
   codeContext?: string;
+  codeLanguage?: string;
   difficulty: QuestionDifficulty;
   lessonNumber?: number;
+  hint?: string;
   options: SubjectQuestionOption[];
   correctOptionId: string;
   explanation: string;
+  source?: string;
+  status: QuestionReviewStatus;
 }
 
 export interface CuratedBookRecommendation {

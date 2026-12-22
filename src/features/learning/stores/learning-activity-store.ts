@@ -181,6 +181,20 @@ export const submitQuestionAnswer = (
   }));
 };
 
+export const clearQuestionAnswer = (questionId: string): void => {
+  writeActivityState((prev) => {
+    if (!(questionId in prev.questionAnswers)) {
+      return prev;
+    }
+    const nextAnswers = { ...prev.questionAnswers };
+    delete nextAnswers[questionId];
+    return {
+      ...prev,
+      questionAnswers: nextAnswers,
+    };
+  });
+};
+
 export const resetQuestionAnswers = (questionIds: string[]): void => {
   writeActivityState((prev) => {
     const nextAnswers = { ...prev.questionAnswers };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import QuestionsPanel from "@/features/learning/components/panels/questions-panel";
 import { getSubjectResourceBundle } from "@/features/learning/lib/subject-resources";
 import { getSubjectDetailBySlugOrId } from "@/server/services/subject.service";
+import { routes } from "@/shared/lib/routes";
 import {
   SubjectParamsInput,
   subjectParamsSchema,
@@ -44,6 +45,7 @@ async function QuestionsContent({
   return (
     <QuestionsPanel
       entries={bundle.questions.map((question) => ({ question }))}
+      backToLessonsHref={routes.subject(detail.subject.slug)}
     />
   );
 }

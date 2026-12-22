@@ -230,8 +230,16 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                 <FileText className="h-3.5 w-3.5 text-ubl-blue" />
                 <span>Leituras técnicas</span>
               </span>
-              <span className="font-mono text-zinc-400">
-                {bundle.documents.length}
+              <span
+                className={cn(
+                  bundle.documents.length > 0
+                    ? "font-mono text-zinc-400"
+                    : "text-[11px] text-zinc-500",
+                )}
+              >
+                {bundle.documents.length > 0
+                  ? bundle.documents.length
+                  : "Em curadoria"}
               </span>
             </Link>
 
@@ -244,8 +252,14 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                 <FlaskConical className="h-3.5 w-3.5 text-ubl-green" />
                 <span>Laboratórios práticos</span>
               </span>
-              <span className="font-mono text-zinc-400">
-                {bundle.labs.length}
+              <span
+                className={cn(
+                  bundle.labs.length > 0
+                    ? "font-mono text-zinc-400"
+                    : "text-[11px] text-zinc-500",
+                )}
+              >
+                {bundle.labs.length > 0 ? bundle.labs.length : "Em curadoria"}
               </span>
             </Link>
 
@@ -258,8 +272,16 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                 <HelpCircle className="h-3.5 w-3.5 text-ubl-purple" />
                 <span>Questões de fixação</span>
               </span>
-              <span className="font-mono text-zinc-400">
-                {bundle.questions.length}
+              <span
+                className={cn(
+                  bundle.questions.length > 0
+                    ? "font-mono text-zinc-400"
+                    : "text-[11px] text-zinc-500",
+                )}
+              >
+                {bundle.questions.length > 0
+                  ? bundle.questions.length
+                  : "Em curadoria"}
               </span>
             </Link>
 
@@ -272,8 +294,16 @@ export const SubjectStudyHub = ({ subject, lessons }: SubjectStudyHubProps) => {
                 <BookOpen className="h-3.5 w-3.5 text-ubl-green" />
                 <span>Bibliografia comentada</span>
               </span>
-              <span className="font-mono text-zinc-400">
-                {bundle.curatedBooks.length}
+              <span
+                className={cn(
+                  bundle.curatedBooks.length > 0
+                    ? "font-mono text-zinc-400"
+                    : "text-[11px] text-zinc-500",
+                )}
+              >
+                {bundle.curatedBooks.length > 0
+                  ? bundle.curatedBooks.length
+                  : "Em curadoria"}
               </span>
             </Link>
           </div>
