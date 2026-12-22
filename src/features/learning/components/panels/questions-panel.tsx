@@ -317,8 +317,6 @@ export const QuestionsPanel = ({
             onSelectOption={handleSelectOption}
             onVerifyAnswer={handleVerifyAnswer}
             onRetryQuestion={handleRetryQuestion}
-            onPrev={handlePrev}
-            onNext={handleNext}
           />
         </article>
       )}

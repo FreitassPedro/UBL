@@ -17,8 +17,6 @@ interface QuestionCardProps {
   onSelectOption: (optionId: string) => void;
   onVerifyAnswer: () => void;
   onRetryQuestion: () => void;
-  onPrev: () => void;
-  onNext: () => void;
 }
 
 export const QuestionCard = memo(
@@ -31,13 +29,10 @@ export const QuestionCard = memo(
     onSelectOption,
     onVerifyAnswer,
     onRetryQuestion,
-    onPrev,
-    onNext,
   }: QuestionCardProps) => {
     const { question, subjectSlug } = entry;
     const effectiveSlug = subjectSlug ?? question.contentKey;
     const isAnswered = Boolean(submittedOptionId);
-    const isCorrect = submittedOptionId === question.correctOptionId;
 
     return (
       <div className="space-y-5">
@@ -45,16 +40,14 @@ export const QuestionCard = memo(
           entry={entry}
           index={index}
           totalFiltered={totalFiltered}
-          isAnswered={isAnswered}
-          isCorrect={isCorrect}
         />
 
-        <h3 className="max-w-3xl text-base font-medium leading-relaxed text-zinc-50 sm:text-lg">
+        <h3 className="text-base font-medium leading-relaxed text-zinc-50 sm:text-lg">
           {question.prompt}
         </h3>
 
         {question.codeContext && (
-          <div className="max-w-3xl overflow-hidden rounded-lg border border-border-subtle bg-surface-tertiary">
+          <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-tertiary">
             {question.codeLanguage && (
               <div className="border-b border-border-subtle px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wide text-zinc-500">
                 {question.codeLanguage}
@@ -93,10 +86,6 @@ export const QuestionCard = memo(
         <QuestionCardFooter
           questionId={question.id}
           contentKey={effectiveSlug}
-          index={index}
-          totalFiltered={totalFiltered}
-          onPrev={onPrev}
-          onNext={onNext}
         />
       </div>
     );

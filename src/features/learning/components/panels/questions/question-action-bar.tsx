@@ -29,9 +29,9 @@ export const QuestionActionBar = memo(
               size="sm"
               disabled={!hasPendingSelection}
               onClick={onVerifyAnswer}
-              className="cursor-pointer bg-ubl-blue font-semibold text-white hover:bg-ubl-blue/90 disabled:cursor-not-allowed disabled:opacity-45"
+              className="cursor-pointer font-semibold disabled:cursor-not-allowed disabled:opacity-45"
             >
-              Verificar resposta
+              Responder
             </Button>
             {!hasPendingSelection && (
               <span className="text-xs text-zinc-500">

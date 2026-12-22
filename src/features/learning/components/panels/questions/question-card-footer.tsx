@@ -1,16 +1,11 @@
 "use client";
 
-import { Button } from "@/shared/components/ui/button";
-import { ChevronLeft, ChevronRight, Flag } from "lucide-react";
+import {  Flag } from "lucide-react";
 import { memo } from "react";
 
 interface QuestionCardFooterProps {
   questionId: string;
   contentKey: string;
-  index: number;
-  totalFiltered: number;
-  onPrev: () => void;
-  onNext: () => void;
 }
 
 const buildIssueReportUrl = (questionId: string, contentKey: string): string => {
@@ -38,11 +33,7 @@ const buildIssueReportUrl = (questionId: string, contentKey: string): string => 
 export const QuestionCardFooter = memo(
   ({
     questionId,
-    contentKey,
-    index,
-    totalFiltered,
-    onPrev,
-    onNext,
+    contentKey
   }: QuestionCardFooterProps) => {
     const issueUrl = buildIssueReportUrl(questionId, contentKey);
 
@@ -57,34 +48,6 @@ export const QuestionCardFooter = memo(
           <Flag className="h-3 w-3" />
           <span>Reportar erro nesta questão</span>
         </a>
-
-        {totalFiltered > 1 && (
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={index === 0}
-              onClick={onPrev}
-              className="cursor-pointer border-border-subtle bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              <span>Anterior</span>
-            </Button>
-
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={index >= totalFiltered - 1}
-              onClick={onNext}
-              className="cursor-pointer border-border-subtle bg-surface-tertiary text-zinc-200 hover:bg-surface-elevated"
-            >
-              <span>Próxima questão</span>
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </div>
-        )}
       </div>
     );
   },

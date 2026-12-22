@@ -10,7 +10,7 @@ interface QuestionExplanationProps {
 export const QuestionExplanation = memo(
   ({ explanation, source }: QuestionExplanationProps) => {
     return (
-      <div className="max-w-3xl space-y-2.5 rounded-lg border border-border-subtle bg-surface-tertiary p-4 text-sm leading-relaxed text-zinc-300">
+      <div className="space-y-2.5 rounded-lg border border-border-subtle bg-surface-tertiary p-4 text-sm leading-relaxed text-zinc-300">
         <p>
           <span className="font-semibold text-zinc-100">
             Resolução comentada:{" "}

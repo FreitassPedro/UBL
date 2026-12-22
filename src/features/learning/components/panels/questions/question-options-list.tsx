@@ -13,6 +13,7 @@ interface QuestionOptionsListProps {
   onSelectOption: (optionId: string) => void;
 }
 
+
 export const QuestionOptionsList = memo(
   ({
     options,
@@ -23,7 +24,7 @@ export const QuestionOptionsList = memo(
     onSelectOption,
   }: QuestionOptionsListProps) => {
     return (
-      <fieldset className="max-w-3xl space-y-2.5">
+      <fieldset className=" space-y-2.5">
         <legend className="sr-only">Alternativas da questão</legend>
         {options.map((option) => {
           const isPicked = isAnswered
@@ -46,7 +47,7 @@ export const QuestionOptionsList = memo(
                 "border-border-subtle bg-surface-tertiary/50 text-zinc-500";
             }
           } else if (isPicked) {
-            optionStyle = "text-white ring-1 ring-foreground/35";
+            optionStyle = "text-white ring-1 bg-surface-elevated/60 ring-foreground/35";
           }
 
           return (
@@ -57,7 +58,7 @@ export const QuestionOptionsList = memo(
               aria-pressed={isPicked}
               onClick={() => onSelectOption(option.id)}
               className={cn(
-                "flex w-full items-start gap-3.5 rounded-lg border px-4 py-3 text-left text-sm transition-colors",
+                "flex w-full items-start gap-3.5 rounded-lg px-4 py-3 text-left text-sm transition-colors",
                 isAnswered ? "cursor-default" : "cursor-pointer",
                 optionStyle,
               )}

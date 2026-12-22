@@ -38,9 +38,8 @@ export const QuestionsNavigator = memo(
               <button
                 key={item.question.id}
                 type="button"
-                aria-label={`Ir para questão ${idx + 1}${
-                  ans ? (isCorrect ? " (correta)" : " (incorreta)") : ""
-                }`}
+                aria-label={`Ir para questão ${idx + 1}${ans ? (isCorrect ? " (correta)" : " (incorreta)") : ""
+                  }`}
                 aria-current={isCurrent ? "step" : undefined}
                 onClick={() => onSelectIndex(idx)}
                 className={cn(
