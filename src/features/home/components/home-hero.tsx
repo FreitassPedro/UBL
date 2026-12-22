@@ -38,16 +38,19 @@ const INTEGRATED_TRACKS = [
     slug: "ciencia-da-computacao",
     label: "Ciência da Computação",
     icon: Binary,
+    accent: "text-ubl-green border-ubl-green/35 bg-ubl-green/10 hover:bg-ubl-green/20",
   },
   {
     slug: "matematica",
     label: "Matemática",
     icon: Calculator,
+    accent: "text-sky-300 border-ubl-blue/40 bg-ubl-blue/12 hover:bg-ubl-blue/22",
   },
   {
     slug: "inteligencia-artificial",
     label: "Inteligência Artificial",
     icon: BrainCircuit,
+    accent: "text-violet-300 border-ubl-purple/40 bg-ubl-purple/12 hover:bg-ubl-purple/22",
   },
 ] as const;
 
@@ -63,9 +66,9 @@ export const HomeHero = () => {
                 key={track.slug}
                 href={routes.myCourse(track.slug)}
                 prefetch={false}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-white"
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${track.accent}`}
               >
-                <Icon className="h-3.5 w-3.5 text-ubl-green" />
+                <Icon className="h-3.5 w-3.5" />
                 <span>{track.label}</span>
               </Link>
             );
@@ -97,7 +100,7 @@ export const HomeHero = () => {
           <Button
             asChild
             size="lg"
-            className="h-12 rounded-xl bg-zinc-100 font-semibold text-zinc-950 hover:bg-white sm:h-13"
+            className="h-12 rounded-xl bg-ubl-green font-semibold text-zinc-950 hover:bg-ubl-green/90 sm:h-13"
           >
             <Link href={routes.myCourse()} className="flex items-center gap-2">
               <BookOpen className="h-4 w-4" />
@@ -108,14 +111,13 @@ export const HomeHero = () => {
           <Button
             asChild
             size="lg"
-            variant="outline"
-            className="h-12 rounded-xl border-zinc-800 bg-zinc-900/80 text-zinc-100 hover:bg-zinc-800 sm:h-13"
+            className="h-12 rounded-xl bg-ubl-blue font-semibold text-white hover:bg-ubl-blue/90 sm:h-13"
           >
             <Link
               href={routes.curriculum()}
               className="flex items-center gap-2"
             >
-              <Map className="h-4 w-4 text-ubl-green" />
+              <Map className="h-4 w-4" />
               <span className="text-base">Explorar grade curricular</span>
             </Link>
           </Button>
